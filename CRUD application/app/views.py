@@ -28,6 +28,29 @@ def insertdata(request):
 def showpage(request):
     all_data = Student.objects.all()
     return render(request,"app/show.html",{'key1':all_data})
+
+def editpage(request,pk): #pk is primary key
+    # fetching data of particular id 
+    get_data = Student.objects.get(id=pk)
+    return render(request,"app/edit.html",{'key2':get_data})
+
+#update data
+def updatedata(request,pk):
+    up_data = Student.objects.get(id=pk)
+    up_data.Firstname = request.POST['fname']
+    up_data.Lastname = request.POST['lname']
+    up_data.Email = request.POST['email']
+    up_data.Contact = request.POST['contact']
+
+    up_data.save()
+
+    return redirect('show')
+
+def deletedata(request,pk):
+    del_data = Student.objects.get(id=pk)
+    del_data.delete()
+
+    return redirect('show')
     
 
 
