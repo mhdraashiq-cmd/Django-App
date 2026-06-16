@@ -1,0 +1,12 @@
+<h1>SHOW PAGE</h1>
+
+{% if key1 %}
+{% for i in key1 %}
+
+Image Name : {{i.Imagename}}
+<br>
+<img src="{{i.Image.url}}" alt="image">
+<br>
+<br>
+{% endfor %}
+{% endif %}

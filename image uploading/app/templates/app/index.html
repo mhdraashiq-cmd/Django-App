@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=center, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+        <h1>IMAGE UPLOADING FORM</h1>
+        <form action="{% url 'imageupload' %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <table>
+                <tr>
+                    <td>Image Name</td>
+                    <td><input type="text" name="imgname"></td>
+                </tr>
+                <tr>
+                    <td>Upload Image</td>
+                    <td><input type="file" name="image" id=""></td>
+                </tr>
+                <tr>
+                    <td><input type="submit" value="Upload"></td>
+                </tr>
+            </table>
+        </form>
+    </center>
+</body>
+</html>

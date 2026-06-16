@@ -1,0 +1,51 @@
+DJANGO PROJECT PROCEDURE :
+
+Terminal;
+
+"python -m venv myvenv" (creating a virtual environment)
+
+"pip install django"
+
+"django-admin startproject myproject ." (creates a folder called myproject)
+
+"python manage.py startapp myapp" (creates a folder called myapp with essential files)
+
+"python manage.py runserver" (run command, used to check django launched or not)
+
+create another folder inside flask folder - admin panel
+
+inside admin panel; 
+
+create virtual environment
+                    
+install django
+                    
+"django-admin startproject project ." (creates project file)
+                    
+"python manage.py startapp app" - creating application file (app)
+                    
+"python manage.py migrate" - django creates a database file for accessing admin panel
+                    
+"python manage.py createsuperuser" - inside the admin panel; creates a superuser
+
+after creating database using class in models.py under app folder; - "python manage.py makemigrations"
+
+"python manage.py migrate" - commits the migration
+
+create another folder inside flask folder - template
+
+inside template;
+
+ "python -m venv myvenv" (creating a virtual environment)
+
+"pip install django"
+
+"django-admin startproject project ." (creates a folder called project)
+
+"python manage.py startapp app" (creates a folder called myapp with essential files)
+
+
+
+
+
+

@@ -36,3 +36,30 @@ def user_register(request):
                 message="Password mismatch"
                 return render(request,"app/register.html",{'msg':message})
 
+def loginpage(request):
+    return render(request,"app/login.html")
+
+def loginuser(request):
+    if request.method == "POST":
+        email = request.POST['email']
+        password = request.POST['password']
+
+        #check mail id with database
+
+        User = user.objects.get(Email=email)
+
+        if User:
+            if User.Password == password:
+                request.session['Firstname'] = User.Firstname
+                request.session['Lastname'] = User.Lastname
+                request.session['Email'] = User.Email
+                
+                return render(request,'app/home.html')
+            
+            else:
+                message = "Password doesnt match"
+                return render(request,"app/login.html",{'msg':message})
+        else:
+            message = "User doesnt exist"
+            return render(request,"app/register.html",{'msg':message})
+
