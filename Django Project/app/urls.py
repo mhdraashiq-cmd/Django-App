@@ -10,6 +10,11 @@ urlpatterns = [
     path("loginpage/",views.loginpage,name="loginpage"),
     path("loginuser/",views.loginuser,name="loginuser"),
     path("profile/<int:pk>",views.profile,name="profile"),
-    path("updateprofile/<int:pk>",views.updateprofile,name="updateprofile")
+    path("updateprofile/<int:pk>",views.updateprofile,name="updateprofile"),
+
+    ################################# company ##########################################
+    path("companyindex",views.companyindexpage,name="companyindex"),
+    path("companyprofilepage/<int:pk>",views.companyprofilepage,name="companyprofilepage"),
+    path("updatecompanyprofile/<int:pk>",views.updatecompanyprofile,name="updatecompanyprofile"),
 
 ]

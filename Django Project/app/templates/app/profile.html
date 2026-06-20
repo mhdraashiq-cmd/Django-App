@@ -182,7 +182,7 @@
                 <label>Date of Birth</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-calendar-days"></i>
-                    <input type="date" name="dob" value="{{ can.dob|date:'Y-m-d' }}">
+                    <input type="text" name="dob" value="{{ can.dob }}" placeholder="YYYY-MM-DD">
                 </div>
             </div>
 
@@ -190,11 +190,10 @@
                 <label>Gender</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-venus-mars"></i>
-                    <select name="gender">
-                        <option value="{{can.gender}}">Select Gender</option>
-                        <option>Male</option>
-                        <option>Female</option>
-                        <option>Other</option>
+                    <select name="gender" class="form-select">
+                        <option value="Male" {% if can.gender == "Male" %}selected{% endif %}>Male</option>
+                        <option value="Female" {% if can.gender == "Female" %}selected{% endif %}>Female</option>
+                        <option value="Other" {% if can.gender == "Other" %}selected{% endif %}>Other</option>
                     </select>
                 </div>
             </div>
@@ -227,7 +226,7 @@
                 <label>Address</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-location-dot"></i>
-                    <textarea name="address" value="{{can.address}}"></textarea>
+                    <textarea name="address" rows="4">{{ can.address }}</textarea>
                 </div>
             </div>
 
@@ -267,27 +266,44 @@
                 <label>Career Objective / About Me</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-user-pen"></i>
-                    <textarea name="career" value="{{can.career}}"></textarea>
+                    <textarea name="career">{{can.career}}</textarea>
                 </div>
             </div>
 
             <div class="form-group">
                 <label>Profile Picture</label>
+
+                {% if can.profile_pic %}
+                    <a href="{{ can.profile_pic.url }}" target="_blank">
+                        View Current Profile Pic
+                    </a>
+                {% endif %}
+
                 <div class="file-box">
-                    <input type="file" name="profile_pic" accept="image/*" value="{{can.profile_pic}}">
+                    <input type="file" name="profile_pic" accept="image/*">
                 </div>
             </div>
 
             <div class="form-group">
                 <label>Resume Upload</label>
+
+                {% if can.resume %}
+                    <a href="{{ can.resume.url }}" target="_blank">
+                        View Current Resume
+                    </a>
+                {% endif %}
+
                 <div class="file-box">
-                    <input type="file" name="resume" value="{{can.resume}}">
+                    <input type="file" name="resume">
                 </div>
             </div>
 
         </div>
 
-        <button type="submit" class="btn">Save Profile</button>
+        <button type="submit" class="btn">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Save Profile
+        </button>
 
     </form>
 

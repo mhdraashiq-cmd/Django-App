@@ -32,8 +32,28 @@ def registeruser(request):
 
                 return render(request,"app/otpverify.html",{'email':email})
             
-    else:
-        print("Company Registration")
+
+    elif request.POST['role']=="company":
+            role = request.POST['role']
+            uname = request.POST['username']
+            email = request.POST['email']
+            password = request.POST['password']
+            cpassword = request.POST['cpassword']
+
+            user = UserMaster.objects.filter(email=email)
+
+            if user:
+                message = "User already exist"
+                return render(request,"app/signup.html",{'msg':message})
+            else:
+                if password == cpassword:
+                    otp = randint(100000,999999)
+                    newuser = UserMaster.objects.create(role=role,otp=otp,email=email,password=password)
+                    newcand = Company.objects.create(user_id=newuser,username=uname)
+
+                    return render(request,"app/otpverify.html",{'email':email})
+            
+
 
 def OTPpage(request):
     return render(request,"app/otpverify.html")
@@ -80,6 +100,30 @@ def loginuser(request):
             message = "User does not exist"
             return render(request, "app/login.html",{'msg':message})
         
+    else:
+        if request.POST['role'] == "company":
+            email = request.POST['email']
+            password = request.POST['password']
+
+            user = UserMaster.objects.get(email=email)
+
+            if user:
+                if user.password == password and user.role == "company":
+                    can = Company.objects.get(user_id=user)
+                    request.session['id'] = user.id
+                    request.session['role'] = user.role
+                    request.session['username'] = can.username
+                    request.session['email'] = user.email
+    
+                    return redirect('companyindex')
+                else:
+                    message = "Password didnt match"
+                    return render(request, "app/login.html",{'msg':message})
+            else:
+                message = "User does not exist"
+                return render(request, "app/login.html",{'msg':message})
+
+        
 def profile(request,pk):
         user = UserMaster.objects.get(pk=pk)
         can = Candidate.objects.get(user_id=user)
@@ -102,14 +146,46 @@ def updateprofile(request,pk):
         can.experience = request.POST['experience']
         can.lnkd = request.POST['lnkd']
         can.career = request.POST['career']
-        can.profile_pic = request.FILES['profile_pic']
-        can.resume = request.POST.get('resume')
+        can.profile_pic = request.FILES.get('profile_pic')
+        can.resume = request.FILES.get('resume')
         can.save()
 
         url = f'/profile/{pk}'   #formatting URL
 
         return redirect(url)
 
+############################## COMPANY ############################################
         
+def companyindexpage(request):
+    return render(request,"app/company/index.html")
+
+def companyprofilepage(request,pk):
+    user = UserMaster.objects.get(pk=pk)
+    com = Company.objects.get(user_id=user)
+    return render(request,"app/company/com_profile.html",{'user':user,'com':com})
+
+def updatecompanyprofile(request,pk):
+    user = UserMaster.objects.get(pk=pk)
+    if user.role == "company":
+        com = Company.objects.get(user_id=user)
+        com.username = request.POST['username']
+        com.company_name = request.POST['company_name']
+        com.contact = request.POST['contact']
+        com.website = request.POST['website']
+        com.city = request.POST['city']
+        com.state = request.POST['state']
+        com.address = request.POST['address']
+        com.description = request.POST['description']
+        com.logo_pic = request.FILES.get('logo_pic')
+        com.save()
+
+        url = f'/companyprofilepage/{pk}'
+
+        return redirect(url)
+
+
+
+
+
 
 
