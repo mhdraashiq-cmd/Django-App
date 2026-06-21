@@ -182,6 +182,56 @@ def updatecompanyprofile(request,pk):
         url = f'/companyprofilepage/{pk}'
 
         return redirect(url)
+    
+def jobpostpage(request):
+    return render(request,"app/company/jobpost.html")
+
+def jobdetailsubmit(request):
+    userid = request.session.get('userid')
+
+    if not userid:
+        return redirect('loginpage')
+
+    user = UserMaster.objects.filter(id=userid).first()
+
+    if not user:
+        return redirect('login')
+
+    if user.role == "company":
+        com = Company.objects.get(user_id=user)
+        jobname = request.POST['jobname']
+        companyemail = request.POST['companyemail']
+        companycontact = request.POST['companycontact']
+        companyname = request.POST['companyname']
+        companyaddress = request.POST['companyaddress']
+        jobdescription = request.POST['jobdescription']
+        qualification = request.POST['qualification']
+        responisibilties = request.POST['responisibilties']
+        location = request.POST['location']
+        companywebsite = request.POST['companywebsite']
+        salarypackage = request.POST['salarypackage']
+        experience = request.POST['experience']
+        company_logo = request.FILES['image']
+
+        newjob = JobDetails.objects.create(company_id = com,
+                                           jobname = jobname,
+                                           companyemail = companyemail,
+                                           companycontact = companycontact,
+                                           companyname = companyname,
+                                           companyaddress = companyaddress,
+                                           jobdescription = jobdescription,
+                                           qualification = qualification,
+                                           responisibilties = responisibilties,
+                                           location = location,
+                                           companywebsite = companywebsite,
+                                           salarypackage = salarypackage,
+                                           experience = experience,
+                                           company_logo = company_logo)
+        
+        message = "Job Post Success"
+        return render(request,"app/company/jobpost.html",{'msg':message})
+
+
 
 
 

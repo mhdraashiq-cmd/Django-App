@@ -13,8 +13,10 @@ urlpatterns = [
     path("updateprofile/<int:pk>",views.updateprofile,name="updateprofile"),
 
     ################################# company ##########################################
-    path("companyindex",views.companyindexpage,name="companyindex"),
+    path("companyindex/",views.companyindexpage,name="companyindex"),
     path("companyprofilepage/<int:pk>",views.companyprofilepage,name="companyprofilepage"),
     path("updatecompanyprofile/<int:pk>",views.updatecompanyprofile,name="updatecompanyprofile"),
+    path("jobpostpage/",views.jobpostpage,name="jobpostpage"),
+    path("jobpost/",views.jobdetailsubmit,name="jobpost"),
 
 ]

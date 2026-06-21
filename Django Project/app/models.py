@@ -44,6 +44,23 @@ class Company(models.Model):
     description = models.CharField(max_length=50, null=True, blank=True)
     logo_pic = models.ImageField(upload_to="app/img/company", null=True, blank=True)
 
+class JobDetails(models.Model):
+    company_id = models.ForeignKey(Company,on_delete=models.CASCADE)
+    jobname = models.CharField(max_length=250, null=True, blank=True)
+    companyname = models.CharField(max_length=250, null=True, blank=True)
+    companyaddress = models.CharField(max_length=250, null=True, blank=True)
+    jobdescription = models.TextField(max_length=500, null=True, blank=True)
+    qualification = models.CharField(max_length=250, null=True, blank=True)
+    responisibilties = models.CharField(max_length=250, null=True, blank=True)
+    location = models.CharField(max_length=250, null=True, blank=True)
+    companywebsite = models.CharField(max_length=250, null=True, blank=True)
+    companyemail = models.EmailField(max_length=250, null=True, blank=True)
+    companycontact = models.CharField(max_length=25, null=True, blank=True)
+    salarypackage = models.CharField(max_length=250, null=True, blank=True)
+    experience = models.IntegerField()
+    company_logo = models.ImageField(upload_to="app/img/jobpost", null=True, blank=True)
+
+
 
 
 
