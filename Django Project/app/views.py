@@ -231,10 +231,29 @@ def jobdetailsubmit(request):
         
         message = "Job Post Success"
         return render(request,"app/company/jobpost.html",{'msg':message})
+    
+    return redirect('loginpage')
+
+def joblistpage(request):
+    all_job = JobDetails.objects.all()
+    return render(request,"app/company/jobpostlist.html",{'all_job':all_job})
+
+def candidatejoblistpage(request):
+    all_job = JobDetails.objects.all()
+    return render(request,"app/job-list.html",{'all_job':all_job})
+
+def companylogout(request):
+    request.session.flush()
+    return redirect('index')
+
+def joblist(request):
+    jobs = JobDetails.objects.all()
+    return render(request, "app/company/joblist.html", {"jobs": jobs})
 
 
-
-
+def jobdetails(request, pk):
+    job = JobDetails.objects.get(id=pk)
+    return render(request, "app/company/jobdetails.html", {"job": job})
 
 
 

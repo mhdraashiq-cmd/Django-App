@@ -11,6 +11,7 @@ urlpatterns = [
     path("loginuser/",views.loginuser,name="loginuser"),
     path("profile/<int:pk>",views.profile,name="profile"),
     path("updateprofile/<int:pk>",views.updateprofile,name="updateprofile"),
+    #path("joblist/",views.candidatejoblistpage,name="joblist"),
 
     ################################# company ##########################################
     path("companyindex/",views.companyindexpage,name="companyindex"),
@@ -18,5 +19,9 @@ urlpatterns = [
     path("updatecompanyprofile/<int:pk>",views.updatecompanyprofile,name="updatecompanyprofile"),
     path("jobpostpage/",views.jobpostpage,name="jobpostpage"),
     path("jobpost/",views.jobdetailsubmit,name="jobpost"),
+    path("joblistpage/",views.joblistpage,name="joblistpage"),
+    path("companylogout/",views.companylogout,name="companylogout"),
+    path("joblist/",views.joblist,name="joblist"),
+    path("jobdetails/<int:pk>/",views.jobdetails,name="jobdetails"),
 
 ]
