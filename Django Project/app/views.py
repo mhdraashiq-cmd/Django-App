@@ -187,7 +187,8 @@ def jobpostpage(request):
     return render(request,"app/company/jobpost.html")
 
 def jobdetailsubmit(request):
-    userid = request.session.get('userid')
+    userid = request.session.get('id')
+    print(userid)
 
     if not userid:
         return redirect('loginpage')
@@ -206,12 +207,12 @@ def jobdetailsubmit(request):
         companyaddress = request.POST['companyaddress']
         jobdescription = request.POST['jobdescription']
         qualification = request.POST['qualification']
-        responisibilties = request.POST['responisibilties']
+        responsibilties = request.POST['responsibilties']
         location = request.POST['location']
         companywebsite = request.POST['companywebsite']
         salarypackage = request.POST['salarypackage']
         experience = request.POST['experience']
-        company_logo = request.FILES['image']
+        company_logo = request.FILES['company_logo']
 
         newjob = JobDetails.objects.create(company_id = com,
                                            jobname = jobname,
@@ -221,7 +222,7 @@ def jobdetailsubmit(request):
                                            companyaddress = companyaddress,
                                            jobdescription = jobdescription,
                                            qualification = qualification,
-                                           responisibilties = responisibilties,
+                                           responsibilties = responsibilties,
                                            location = location,
                                            companywebsite = companywebsite,
                                            salarypackage = salarypackage,

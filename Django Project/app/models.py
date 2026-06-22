@@ -51,7 +51,7 @@ class JobDetails(models.Model):
     companyaddress = models.CharField(max_length=250, null=True, blank=True)
     jobdescription = models.TextField(max_length=500, null=True, blank=True)
     qualification = models.CharField(max_length=250, null=True, blank=True)
-    responisibilties = models.CharField(max_length=250, null=True, blank=True)
+    responsibilties = models.CharField(max_length=250, null=True, blank=True)
     location = models.CharField(max_length=250, null=True, blank=True)
     companywebsite = models.CharField(max_length=250, null=True, blank=True)
     companyemail = models.EmailField(max_length=250, null=True, blank=True)

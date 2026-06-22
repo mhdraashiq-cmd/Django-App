@@ -179,7 +179,15 @@
                 <label>Company Name</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-building"></i>
-                    <input type="text" name="company_name" value="{{ com.companyname|default:'' }}">
+                    <input type="text" name="companyname" value="">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Company Email</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="text" name="companyemail" value="">
                 </div>
             </div>
 
@@ -188,7 +196,7 @@
                 <label>Company Contact</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-phone"></i>
-                    <input type="text" name="companycontact" value="{{ com.companycontact|default:'' }}">
+                    <input type="text" name="companycontact" value="">
                 </div>
             </div>
 
@@ -197,7 +205,7 @@
                 <label>Company Address</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-globe"></i>
-                    <input type="text" name="Companyaddress" value="{{ com.Companyaddress|default:'' }}">
+                    <input type="text" name="companyaddress" value="">
                 </div>
             </div>
 
@@ -206,7 +214,7 @@
                 <label>Company Website</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-city"></i>
-                    <input type="text" name="companywebsite" value="{{ com.companywebsite|default:'' }}">
+                    <input type="text" name="companywebsite" value="">
                 </div>
             </div>
 
@@ -214,7 +222,7 @@
                 <label>Location</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-city"></i>
-                    <input type="text" name="location" value="{{ com.location|default:'' }}">
+                    <input type="text" name="location" value="">
                 </div>
             </div>
 
@@ -222,7 +230,7 @@
                 <label>Job Description</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-location-dot"></i>
-                    <textarea name="jobdescription">{{ com.jobdescription|default:'' }}</textarea>
+                    <textarea name="jobdescription"></textarea>
                 </div>
             </div>
 
@@ -230,7 +238,7 @@
                 <label>Qualification</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-city"></i>
-                    <input type="text" name="qualification" value="{{ com.qualification|default:'' }}">
+                    <input type="text" name="qualification" value="">
                 </div>
             </div>
 
@@ -238,7 +246,7 @@
                 <label>Responsibilties</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-city"></i>
-                    <input type="text" name="responsibilties" value="{{ com.responsibilties|default:'' }}">
+                    <input type="text" name="responsibilties" value="">
                 </div>
             </div>
 
@@ -246,28 +254,21 @@
                 <label>Salary Package</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-city"></i>
-                    <input type="text" name="salarypackage" value="{{ com.salarypackage|default:'' }}">
+                    <input type="text" name="salarypackage" value="">
                 </div>
             </div>
             <div class="form-group">
                 <label>Experience</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-city"></i>
-                    <input type="text" name="experience" value="{{ com.experience|default:'' }}">
+                    <input type="text" name="experience" value="">
                 </div>
             </div>
             <!-- Logo -->
             <div class="form-group full-width">
                 <label>Company Logo</label>
-
-                {% if com.logo_pic %}
-                <div class="logo-preview">
-                    <img src="{{ com.logo_pic.url }}" alt="Company Logo">
-                </div>
-                {% endif %}
-
                 <div class="file-box">
-                    <input type="file" name="logo_pic">
+                    <input type="file" name="company_logo">
                 </div>
             </div>
 
