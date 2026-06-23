@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Apply form</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f5f5f5;
+            padding:40px 0;
+        }
+
+        .container{
+            width:90%;
+            max-width:1100px;
+            margin:auto;
+            background:#fff;
+            padding:40px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+            border-radius:8px;
+        }
+
+        h1{
+            font-size:30px;
+            margin-bottom:10px;
+            color:#222;
+        }
+
+        .subtitle{
+            color:#666;
+            margin-bottom:35px;
+        }
+
+        .form-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:25px;
+        }
+
+        .form-group{
+            width:100%;
+        }
+
+        .form-group.full-width{
+            grid-column:1 / 3;
+        }
+
+        .form-group label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:600;
+            color:#333;
+            font-size:15px;
+        }
+
+        .input-wrapper{
+            position:relative;
+        }
+
+        .input-wrapper i{
+            position:absolute;
+            left:18px;
+            top:50%;
+            transform:translateY(-50%);
+            color:#666;
+        }
+
+        .input-wrapper input,
+        .input-wrapper select,
+        .input-wrapper textarea{
+            width:100%;
+            border:1px solid #dcdcdc;
+            border-radius:6px;
+            outline:none;
+            font-size:16px;
+        }
+
+        .input-wrapper input,
+        .input-wrapper select{
+            height:55px;
+            padding-left:50px;
+        }
+
+        .input-wrapper textarea{
+            padding:15px 15px 15px 50px;
+            min-height:120px;
+            resize:none;
+        }
+
+        .input-wrapper input:focus,
+        .input-wrapper select:focus,
+        .input-wrapper textarea:focus{
+            border-color:#43b3e8;
+        }
+
+        .file-box{
+            border:1px solid #dcdcdc;
+            border-radius:6px;
+            padding:12px;
+        }
+
+        .file-box input[type="file"]{
+            width:100%;
+            font-size:16px;
+        }
+
+        .btn{
+            background:#43b3e8;
+            color:#fff;
+            border:none;
+            padding:15px 40px;
+            border-radius:5px;
+            font-size:16px;
+            cursor:pointer;
+            margin-top:30px;
+            text-transform:uppercase;
+        }
+
+        .btn:hover{
+            background:#2ea3db;
+        }
+
+        @media(max-width:768px){
+            .form-grid{
+                grid-template-columns:1fr;
+            }
+
+            .form-group.full-width{
+                grid-column:auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Candidate Apply Form</h1>
+    <p class="subtitle">Fill in your details and apply for this job opportunity.</p>
+    {% if user %}
+    {% if can %}
+    {% if job %}
+    <form method="POST" action="{% url 'applyjob' job.id %}" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% if msg %}
+
+           <h4 style=color:green>{{msg}}</h4>
+
+        {% endif %}
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Username</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" name="username" value="{{can.username}}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Job Name</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="text" name="jobname" value="{{job.jobname}}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" name="email" value="{{request.session.email}}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Contact Number</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="text" name="contact" value="{{can.contact}}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <input type="text" name="dob" value="{{ can.dob }}" placeholder="YYYY-MM-DD">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-venus-mars"></i>
+                    <select name="gender" class="form-select">
+                        <option value="Male" {% if can.gender == "Male" %}selected{% endif %}>Male</option>
+                        <option value="Female" {% if can.gender == "Female" %}selected{% endif %}>Female</option>
+                        <option value="Other" {% if can.gender == "Other" %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>State</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-map"></i>
+                    <input type="text" name="state" value="{{can.state}}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>City</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-earth-asia"></i>
+                    <input type="text" name="city" value="{{can.city}}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Highest Qualification</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <input type="text" name="education" value="{{can.highestedu}}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Skills</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <input type="text" name="skills" value="{{can.skills}}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Experience (Years)</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <input type="number" name="experience" value="{{can.experience}}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>LinkedIn Profile</label>
+                <div class="input-wrapper">
+                    <i class="fa-brands fa-linkedin"></i>
+                    <input type="text" name="website" value="{{can.lnkd}}">
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Career Objective / About Me</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user-pen"></i>
+                    <textarea name="career">{{can.career}}</textarea>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Resume Upload</label>
+
+                {% if can.resume %}
+                    <a href="{{ can.resume.url }}" target="_blank">
+                        View Current Resume
+                    </a>
+                {% endif %}
+
+                <div class="file-box">
+                    <input type="file" name="resume">
+                </div>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Apply Job
+        </button>
+
+    </form>
+    {% endif %}
+    {% endif %}
+    {% endif %}
+
+</div>
+
+</body>
+</html>

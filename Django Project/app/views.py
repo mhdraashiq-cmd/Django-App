@@ -153,6 +153,37 @@ def updateprofile(request,pk):
         url = f'/profile/{pk}'   #formatting URL
 
         return redirect(url)
+    
+def applypage(request,pk):
+    user = request.session['id']
+    if user:
+        can = Candidate.objects.get(user_id=user)
+        job = JobDetails.objects.get(id=pk)
+
+    return render(request,"app/apply.html",{'user':user,'can':can,'job':job})
+
+def applyjob(request,pk):
+    user = request.session['id']
+    if user:
+        can = Candidate.objects.get(user_id=user)
+        job = JobDetails.objects.get(id=pk)
+
+        edu = request.POST['education']
+        exp = request.POST['experience']
+        web = request.POST['website']
+        gender = request.POST['gender']
+        resume = request.FILES.get('resume')
+        newapply = ApplyList.objects.create(candidate = can,
+                                            job = job,
+                                            education = edu,
+                                            experience = exp,
+                                            website = web,
+                                            gender = gender,
+                                            resume = resume)
+        message = "Application Success"
+
+        return render(request,"app/company/joblist.html",{'msg':message})        
+
 
 ############################## COMPANY ############################################
         
@@ -238,10 +269,6 @@ def joblistpage(request):
     all_job = JobDetails.objects.all()
     return render(request,"app/company/jobpostlist.html",{'all_job':all_job})
 
-def candidatejoblistpage(request):
-    all_job = JobDetails.objects.all()
-    return render(request,"app/job-list.html",{'all_job':all_job})
-
 def companylogout(request):
     request.session.flush()
     return redirect('index')
@@ -254,6 +281,57 @@ def joblist(request):
 def jobdetails(request, pk):
     job = JobDetails.objects.get(id=pk)
     return render(request, "app/company/jobdetails.html", {"job": job})
+
+def jobapplylist(request):
+    all_jobapply = ApplyList.objects.all()
+    return render(request,"app/company/applyjoblist.html",{'all_job':all_jobapply})
+
+
+####################################### Admin ###################################################
+
+def adminloginpage(request):
+    return render(request,"app/admin/login.html")
+
+def adminindexpage(request):
+    if 'username' in request.session and 'password' in request.session:
+        return render(request,"app/admin/index.html")
+    else:
+        return redirect('adminloginpage')
+
+def adminlogin(request):
+    username = request.POST['username']
+    password = request.POST['password']
+
+    if username == "admin" and password == "admin":
+        request.session['username'] = username
+        request.session['password'] = password
+        return redirect('adminindex')
+    
+    else:
+        message = "Email and Password didnt Match"
+        return render(request,"app/admin/login.html",{'msg':message})
+    
+def adminuserlist(request):
+    all_user = UserMaster.objects.filter(role="candidate")
+    return render(request,"app/admin/userlist.html",{'alluser':all_user})
+
+def admincompanylist(request):
+    all_company = UserMaster.objects.filter(role="company")
+    return render(request,"app/admin/companylist.html",{'allcompany':all_company})
+
+def userdelete(request,pk):
+    user = UserMaster.objects.get(pk=pk)
+    user.delete()
+    return redirect('adminuserlist')
+
+def verifycompany(request,pk):
+    company = UserMaster.objects.get(pk=pk)
+
+def companydelete(request,pk):
+    user = UserMaster.objects.get(pk=pk)
+    user.delete()
+    return redirect('admincompanylist')
+
 
 
 

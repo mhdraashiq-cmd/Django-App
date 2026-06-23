@@ -57,8 +57,18 @@ class JobDetails(models.Model):
     companyemail = models.EmailField(max_length=250, null=True, blank=True)
     companycontact = models.CharField(max_length=25, null=True, blank=True)
     salarypackage = models.CharField(max_length=250, null=True, blank=True)
-    experience = models.IntegerField()
+    experience = models.CharField(max_length=250, null=True, blank=True)
     company_logo = models.ImageField(upload_to="app/img/jobpost", null=True, blank=True)
+
+class ApplyList(models.Model):
+    candidate = models.ForeignKey(Candidate,on_delete=models.CASCADE)
+    job = models.ForeignKey(JobDetails,on_delete=models.CASCADE)
+    experience = models.CharField(max_length=250, null=True, blank=True)
+    education = models.CharField(max_length=200)
+    website = models.CharField(max_length=200)
+    gender = models.CharField(max_length=200)
+    resume = models.FileField(upload_to="app/resume/company")
+
 
 
 
