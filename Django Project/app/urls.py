@@ -34,6 +34,7 @@ urlpatterns = [
     path("adminuserlist/",views.adminuserlist,name="adminuserlist"),
     path("admincompanylist/",views.admincompanylist,name="admincompanylist"),
     path("userdelete/<int:pk>",views.userdelete,name="userdelete"),
+    path("verifycompanypage/<int:pk>",views.verifycompanypage,name="verifycompanypage"),
+    path("verifycompany/<int:pk>",views.verifycompany,name="verifycompany"),
     path("companydelete/<int:pk>",views.companydelete,name="companydelete"),
-
 ]

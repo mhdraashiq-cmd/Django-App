@@ -43,13 +43,13 @@
                                             <td>{{i.is_created}}</td>
                                             <td>{{i.is_updated}}</td>
                                              <td>
-                                                <form action="" method="POST">
+                                                <form action="{% url 'verifycompanypage' pk=i.id %}" method="POST">
                                                     {% csrf_token %}
                                                     <input type="submit" value="update">
                                                 </form>
                                             </td>
                                             <td>
-                                                <form action="" method="POST">
+                                                <form action="{% url 'companydelete' pk=i.id %}" method="POST">
                                                     {% csrf_token %}
                                                     <input type="submit" value="delete">
                                                 </form>

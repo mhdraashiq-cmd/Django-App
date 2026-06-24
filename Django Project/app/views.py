@@ -324,12 +324,21 @@ def userdelete(request,pk):
     user.delete()
     return redirect('adminuserlist')
 
+def verifycompanypage(request,pk):
+    company = UserMaster.objects.get(pk=pk)
+    if company:
+        return render(request,"app/admin/verify.html",{'company':company})
+    
 def verifycompany(request,pk):
     company = UserMaster.objects.get(pk=pk)
+    if company:
+        company.is_verified = request.POST['verification_status']
+        company.save()
+        return redirect('admincompanylist')
 
 def companydelete(request,pk):
-    user = UserMaster.objects.get(pk=pk)
-    user.delete()
+    company = UserMaster.objects.get(pk=pk)
+    company.delete()
     return redirect('admincompanylist')
 
 
