@@ -904,7 +904,8 @@ p {
 
 /*===== HEADER BANNER =====*/
 .header-banner {
-  height: 700px;
+  min-height: 500px;
+  height: auto;
   position: relative;
   z-index: 5; }
   @media only screen and (min-width: 1400px) {
@@ -945,18 +946,18 @@ p {
     .header-banner-image {
       width: 540px; } }
   .header-banner-image .image {
-    padding-top: 100px; }
+    padding-top: 0; }
     @media only screen and (min-width: 768px) and (max-width: 991px) {
       .header-banner-image .image {
-        padding-top: 50px;
+        padding-top: 0;
         padding-bottom: 50px; } }
     @media (max-width: 767px) {
       .header-banner-image .image {
-        padding-top: 50px;
+        padding-top: 0;
         padding-bottom: 50px; } }
 
 .header-banner-content {
-  padding-top: 100px; }
+  padding-top: 50px; }
   @media only screen and (min-width: 768px) and (max-width: 991px) {
     .header-banner-content {
       padding-top: 170px; } }
@@ -2064,3 +2065,5 @@ p {
 .user-profile i{
     color:#43b3e8;
 }
+
+

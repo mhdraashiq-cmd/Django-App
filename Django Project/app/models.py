@@ -35,13 +35,13 @@ class Candidate(models.Model):
 class Company(models.Model):
     user_id = models.ForeignKey(UserMaster,on_delete=models.CASCADE)
     username = models.CharField(max_length=50) 
-    company_name = models.CharField(max_length=50, null=True, blank=True)
+    company_name = models.CharField(max_length=150, null=True, blank=True)
     state = models.CharField(max_length=50, null=True, blank=True)
     city = models.CharField(max_length=50, null=True, blank=True)
     contact = models.CharField(max_length=50, null=True, blank=True)
-    address = models.CharField(max_length=50, null=True, blank=True)
+    address = models.CharField(max_length=250, null=True, blank=True)
     website = models.CharField(max_length=250, null=True, blank=True)
-    description = models.CharField(max_length=50, null=True, blank=True)
+    description = models.CharField(max_length=550, null=True, blank=True)
     logo_pic = models.ImageField(upload_to="app/img/company", null=True, blank=True)
 
 class JobDetails(models.Model):

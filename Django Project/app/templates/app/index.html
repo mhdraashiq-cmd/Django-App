@@ -3,7 +3,7 @@
 {% block content %}
 
 
-        <div class="header-banner d-lg-flex align-items-center">
+        <div class="header-banner" style="padding-top: 80px;">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-7">
@@ -202,256 +202,90 @@
 
     <!--====== TRENDING JOB PART START ======-->
 
+    <!--====== TRENDING JOB PART START ======-->
+
     <section class="trending_jobs pt-75 pb-80 gray-bg">
         <div class="container">
+
+            <!-- Section Title -->
             <div class="row align-items-center">
                 <div class="col-md-7">
                     <div class="section_title pb-25">
                         <h5 class="sub_title">Explore</h5>
                         <h3 class="main_title">Trending and Recent Jobs</h3>
-                    </div> <!-- section title -->
+                    </div>
                 </div>
-                <div class="col-md-5">
-                    <div class="jobs_tabs_menu d-flex justify-content-md-end">
-                        <ul class="nav" id="myTab" role="tablist">
-                            <li class="nav-item">
-                                <a class="active" id="trending-tab" data-toggle="tab" href="#trending" role="tab" aria-controls="trending" aria-selected="true">Trending</a>
-                            </li>
-                            <li class="nav-item">
-                                <a id="recent-tab" data-toggle="tab" href="#recent" role="tab" aria-controls="recent" aria-selected="false">Recent jobs</a>
-                            </li>
-                        </ul> <!-- nav -->
-                    </div> <!-- jobs tabs menu -->
+            </div>
+
+            <!-- Jobs Row -->
+            <div class="row">
+
+                {% for job in jobs %}
+
+                <div class="col-lg-4 col-sm-6">
+                    <div class="single_jobs text-center mt-30">
+
+                        <!-- Company Logo -->
+                        <div class="jobs_image">
+                            {% if job.company_logo %}
+                                <img src="{{ job.company_logo.url }}" alt="Company Logo">
+                            {% else %}
+                                <img src="{% static 'assets/images/jobs-1.jpg' %}" alt="Default Logo">
+                            {% endif %}
+                        </div>
+
+                        <!-- Job Content -->
+                        <div class="jobs_content">
+                            <h4 class="jobs_title">
+                                <a href="{% url 'jobdetails' job.id %}">
+                                    {{ job.jobname }}
+                                </a>
+                            </h4>
+
+                            <p class="sub_title">
+                                {{ job.companyname }}
+                            </p>
+                        </div>
+
+                        <!-- Job Meta -->
+                        <div class="jobs_meta d-flex justify-content-between">
+                        <p class="location">
+                                <i class="fa fa-map-marker"></i>
+                                {{ job.location }}
+                            </p>
+
+                            <p class="time">
+                                <i class="fa fa-clock-o"></i>
+                                {{ job.jobtype }}
+                            </p>
+                        </div>
+
+                        <!-- Apply Button -->
+                        <div class="jobs_btn">
+                            <a href="{% url 'jobdetails' job.id %}" class="main-btn main-btn-2">
+                                Apply Now
+                            </a>
+                        </div>
+
+                    </div>
                 </div>
-            </div> <!-- row -->
-            <div class="tab-content" id="myTabContent">
-                <div class="tab-pane fade show active" id="trending" role="tabpanel" aria-labelledby="trending-tab">
-                    <div class="row">
-                        <div class="col-lg-4 col-sm-6">
-                            <div class="single_jobs text-center mt-30">
-                                <div class="jobs_image">
-                                    <img src="{% static 'assets/images/jobs-1.jpg' %}" alt="jobs">
-                                </div>
-                                <div class="jobs_content">
-                                    <h4 class="jobs_title"><a href="job-details.html">Wordpress Developer</a></h4>
-                                    <p class="sub_title">SpanTech</p>
-                                </div>
-                                <div class="jobs_meta d-flex justify-content-between">
-                                    <p class="location"><i class="fa fa-map-marker"></i> 18 Brooklyn, NY</p>
-                                    <p class="time"><i class="fa fa-clock-o"></i> Full time</p>
-                                </div>
-                                <div class="jobs_btn">
-                                    <a href="job-details.html" class="main-btn main-btn-2">apply now</a>
-                                </div>
-                            </div> <!-- single jobs -->
-                        </div>
-                        <div class="col-lg-4 col-sm-6">
-                            <div class="single_jobs text-center mt-30">
-                                <div class="jobs_image">
-                                    <img src="{% static 'assets/images/jobs-2.jpg' %}" alt="jobs">
-                                </div>
-                                <div class="jobs_content">
-                                    <h4 class="jobs_title"><a href="job-details.html">UI Designer</a></h4>
-                                    <p class="sub_title">MixLabs</p>
-                                </div>
-                                <div class="jobs_meta d-flex justify-content-between">
-                                    <p class="location"><i class="fa fa-map-marker"></i> 18 Brooklyn, NY</p>
-                                    <p class="time"><i class="fa fa-clock-o"></i> Full time</p>
-                                </div>
-                                <div class="jobs_btn">
-                                    <a href="job-details.html" class="main-btn main-btn-2">apply now</a>
-                                </div>
-                            </div> <!-- single jobs -->
-                        </div>
-                        <div class="col-lg-4 col-sm-6">
-                            <div class="single_jobs text-center mt-30">
-                                <div class="jobs_image">
-                                    <img src="{% static 'assets/images/jobs-3.jpg' %}" alt="jobs">
-                                </div>
-                                <div class="jobs_content">
-                                    <h4 class="jobs_title"><a href="job-alerts.html">Graphic Designer</a></h4>
-                                    <p class="sub_title">Hooli</p>
-                                </div>
-                                <div class="jobs_meta d-flex justify-content-between">
-                                    <p class="location"><i class="fa fa-map-marker"></i> 18 Brooklyn, NY</p>
-                                    <p class="time"><i class="fa fa-clock-o"></i> Full time</p>
-                                </div>
-                                <div class="jobs_btn">
-                                    <a href="job-details.html" class="main-btn main-btn-2">apply now</a>
-                                </div>
-                            </div> <!-- single jobs -->
-                        </div>
-                        <div class="col-lg-4 col-sm-6">
-                            <div class="single_jobs text-center mt-30">
-                                <div class="jobs_image">
-                                    <img src="{% static 'assets/images/jobs-4.jpg' %}" alt="jobs">
-                                </div>
-                                <div class="jobs_content">
-                                    <h4 class="jobs_title"><a href="job-details.html">Python Developer</a></h4>
-                                    <p class="sub_title">Oilia</p>
-                                </div>
-                                <div class="jobs_meta d-flex justify-content-between">
-                                    <p class="location"><i class="fa fa-map-marker"></i> 18 Brooklyn, NY</p>
-                                    <p class="time"><i class="fa fa-clock-o"></i> Full time</p>
-                                </div>
-                                <div class="jobs_btn">
-                                    <a href="job-details.html" class="main-btn main-btn-2">apply now</a>
-                                </div>
-                            </div> <!-- single jobs -->
-                        </div>
-                        <div class="col-lg-4 col-sm-6">
-                            <div class="single_jobs text-center mt-30">
-                                <div class="jobs_image">
-                                    <img src="{% static 'assets/images/jobs-5.jpg' %}" alt="jobs">
-                                </div>
-                                <div class="jobs_content">
-                                    <h4 class="jobs_title"><a href="job-details.html">Digital Marketer</a></h4>
-                                    <p class="sub_title">Hooli</p>
-                                </div>
-                                <div class="jobs_meta d-flex justify-content-between">
-                                    <p class="location"><i class="fa fa-map-marker"></i> 18 Brooklyn, NY</p>
-                                    <p class="time"><i class="fa fa-clock-o"></i> Full time</p>
-                                </div>
-                                <div class="jobs_btn">
-                                    <a href="job-details.html" class="main-btn main-btn-2">apply now</a>
-                                </div>
-                            </div> <!-- single jobs -->
-                        </div>
-                        <div class="col-lg-4 col-sm-6">
-                            <div class="single_jobs text-center mt-30">
-                                <div class="jobs_image">
-                                    <img src="{% static 'assets/images/jobs-6.jpg' %}" alt="jobs">
-                                </div>
-                                <div class="jobs_content">
-                                    <h4 class="jobs_title"><a href="job-details.html">UX Architecht</a></h4>
-                                    <p class="sub_title">MixLabs</p>
-                                </div>
-                                <div class="jobs_meta d-flex justify-content-between">
-                                    <p class="location"><i class="fa fa-map-marker"></i> 18 Brooklyn, NY</p>
-                                    <p class="time"><i class="fa fa-clock-o"></i> Full time</p>
-                                </div>
-                                <div class="jobs_btn">
-                                    <a href="job-details.html" class="main-btn main-btn-2">apply now</a>
-                                </div>
-                            </div> <!-- single jobs -->
-                        </div>
-                    </div> <!-- row -->
+
+                {% empty %}
+
+                <div class="col-12">
+                    <div class="text-center mt-5">
+                        <h4>No jobs available</h4>
+                    </div>
                 </div>
-                <div class="tab-pane fade" id="recent" role="tabpanel" aria-labelledby="recent-tab">
-                    <div class="row">
-                        <div class="col-lg-4 col-sm-6">
-                            <div class="single_jobs text-center mt-30">
-                                <div class="jobs_image">
-                                    <img src="{% static 'assets/images/jobs-6.jpg' %}" alt="jobs">
-                                </div>
-                                <div class="jobs_content">
-                                    <h4 class="jobs_title"><a href="job-details.html">UX Architecht</a></h4>
-                                    <p class="sub_title">Hooli</p>
-                                </div>
-                                <div class="jobs_meta d-flex justify-content-between">
-                                    <p class="location"><i class="fa fa-map-marker"></i> 18 Brooklyn, NY</p>
-                                    <p class="time"><i class="fa fa-clock-o"></i> Full time</p>
-                                </div>
-                                <div class="jobs_btn">
-                                    <a href="job-details.html" class="main-btn main-btn-2">apply now</a>
-                                </div>
-                            </div> <!-- single jobs -->
-                        </div>
-                        <div class="col-lg-4 col-sm-6">
-                            <div class="single_jobs text-center mt-30">
-                                <div class="jobs_image">
-                                    <img src="{% static 'assets/images/jobs-5.jpg' %}" alt="jobs">
-                                </div>
-                                <div class="jobs_content">
-                                    <h4 class="jobs_title"><a href="job-details.html">Digital Marketer</a></h4>
-                                    <p class="sub_title">Twitter</p>
-                                </div>
-                                <div class="jobs_meta d-flex justify-content-between">
-                                    <p class="location"><i class="fa fa-map-marker"></i> 18 Brooklyn, NY</p>
-                                    <p class="time"><i class="fa fa-clock-o"></i> Full time</p>
-                                </div>
-                                <div class="jobs_btn">
-                                    <a href="job-details.html" class="main-btn main-btn-2">apply now</a>
-                                </div>
-                            </div> <!-- single jobs -->
-                        </div>
-                        <div class="col-lg-4 col-sm-6">
-                            <div class="single_jobs text-center mt-30">
-                                <div class="jobs_image">
-                                    <img src="{% static 'assets/images/jobs-4.jpg' %}" alt="jobs">
-                                </div>
-                                <div class="jobs_content">
-                                    <h4 class="jobs_title"><a href="job-details.html">Python Developer</a></h4>
-                                    <p class="sub_title">Hooli</p>
-                                </div>
-                                <div class="jobs_meta d-flex justify-content-between">
-                                    <p class="location"><i class="fa fa-map-marker"></i> 18 Brooklyn, NY</p>
-                                    <p class="time"><i class="fa fa-clock-o"></i> Full time</p>
-                                </div>
-                                <div class="jobs_btn">
-                                    <a href="job-details.html" class="main-btn main-btn-2">apply now</a>
-                                </div>
-                            </div> <!-- single jobs -->
-                        </div>
-                        <div class="col-lg-4 col-sm-6">
-                            <div class="single_jobs text-center mt-30">
-                                <div class="jobs_image">
-                                    <img src="{% static 'assets/images/jobs-3.jpg' %}" alt="jobs">
-                                </div>
-                                <div class="jobs_content">
-                                    <h4 class="jobs_title"><a href="job-details.html">Graphic Designer</a></h4>
-                                    <p class="sub_title">MixLabs</p>
-                                </div>
-                                <div class="jobs_meta d-flex justify-content-between">
-                                    <p class="location"><i class="fa fa-map-marker"></i> 18 Brooklyn, NY</p>
-                                    <p class="time"><i class="fa fa-clock-o"></i> Full time</p>
-                                </div>
-                                <div class="jobs_btn">
-                                    <a href="job-details.html" class="main-btn main-btn-2">apply now</a>
-                                </div>
-                            </div> <!-- single jobs -->
-                        </div>
-                        <div class="col-lg-4 col-sm-6">
-                            <div class="single_jobs text-center mt-30">
-                                <div class="jobs_image">
-                                    <img src="{% static 'assets/images/jobs-2.jpg' %}" alt="jobs">
-                                </div>
-                                <div class="jobs_content">
-                                    <h4 class="jobs_title"><a href="job-details.html">UI Designer</a></h4>
-                                    <p class="sub_title">Asus</p>
-                                </div>
-                                <div class="jobs_meta d-flex justify-content-between">
-                                    <p class="location"><i class="fa fa-map-marker"></i> 18 Brooklyn, NY</p>
-                                    <p class="time"><i class="fa fa-clock-o"></i> Full time</p>
-                                </div>
-                                <div class="jobs_btn">
-                                    <a href="job-details.html" class="main-btn main-btn-2">apply now</a>
-                                </div>
-                            </div> <!-- single jobs -->
-                        </div>
-                        <div class="col-lg-4 col-sm-6">
-                            <div class="single_jobs text-center mt-30">
-                                <div class="jobs_image">
-                                    <img src="{% static 'assets/images/jobs-1.jpg' %}" alt="jobs">
-                                </div>
-                                <div class="jobs_content">
-                                    <h4 class="jobs_title"><a href="job-details.html">Wordpress Developer</a></h4>
-                                    <p class="sub_title">PiedPiper</p>
-                                </div>
-                                <div class="jobs_meta d-flex justify-content-between">
-                                    <p class="location"><i class="fa fa-map-marker"></i> 18 Brooklyn, NY</p>
-                                    <p class="time"><i class="fa fa-clock-o"></i> Full time</p>
-                                </div>
-                                <div class="jobs_btn">
-                                    <a href="job-details.html" class="main-btn main-btn-2">apply now</a>
-                                </div>
-                            </div> <!-- single jobs -->
-                        </div>
-                    </div> <!-- row -->
-                </div>
-            </div> <!-- tab content -->
-        </div> <!-- container -->
+
+                {% endfor %}
+
+            </div>
+
+        </div>
     </section>
+
+    <!--====== TRENDING JOB PART ENDS ======-->
 
     <!--====== TRENDING JOB PART ENDS ======-->
 

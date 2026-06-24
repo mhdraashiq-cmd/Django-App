@@ -5,7 +5,9 @@ from random import randint
 # Create your views here.
 
 def indexpage(request):
-    return render(request,"app/index.html")
+     jobs = JobDetails.objects.all()
+     return render(request, "app/index.html", {"jobs": jobs, "uid": request.session.get('id')})
+
 
 def signuppage(request):
     return render(request, 'app/signup.html')
@@ -126,8 +128,11 @@ def loginuser(request):
         
 def profile(request,pk):
         user = UserMaster.objects.get(pk=pk)
-        can = Candidate.objects.get(user_id=user)
-        return render(request, "app/profile.html",{'user':user,'can':can})
+        can = Candidate.objects.filter(user_id=user).first()
+        if can:
+           return render(request, "app/profile.html",{'user':user,'can':can})
+        else:
+            return redirect('companyindex')
 
 def updateprofile(request,pk):
     user = UserMaster.objects.get(pk=pk)
@@ -182,7 +187,7 @@ def applyjob(request,pk):
                                             resume = resume)
         message = "Application Success"
 
-        return render(request,"app/company/joblist.html",{'msg':message})        
+        return redirect('joblist')       
 
 
 ############################## COMPANY ############################################
@@ -260,8 +265,7 @@ def jobdetailsubmit(request):
                                            experience = experience,
                                            company_logo = company_logo)
         
-        message = "Job Post Success"
-        return render(request,"app/company/jobpost.html",{'msg':message})
+        return redirect('companyindex')
     
     return redirect('loginpage')
 
