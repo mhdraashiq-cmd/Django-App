@@ -336,7 +336,7 @@ def verifycompanypage(request,pk):
 def verifycompany(request,pk):
     company = UserMaster.objects.get(pk=pk)
     if company:
-        company.is_verified = request.POST['verification_status']
+        company.is_verified = request.POST.get('verification_status')
         company.save()
         return redirect('admincompanylist')
 

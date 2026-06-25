@@ -113,7 +113,7 @@
         Verify whether this company should be approved or rejected.
     </p>
 
-    <form method="POST" action="{% url 'verifycompany' pk=request.session.id %}">
+    <form method="POST" action="{% url 'verifycompany' pk=company.id %}">
         {% csrf_token %}
 
         <label class="option-card d-flex align-items-center">
